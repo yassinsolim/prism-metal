@@ -1,0 +1,64 @@
+name: PrismMetal
+options:
+  bundleIdPrefix: io.github.yassinsolim
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+packages:
+  PrismMetal:
+    path: .
+targets:
+  PrismMetalApp:
+    type: application
+    platform: [macOS, iOS]
+    sources:
+      - Sources/PrismMetalApp
+      # Xcode compiles the kernels into the app's default.metallib.
+      - path: Sources/PrismMetalShaders/Shaders
+        group: Sources
+    dependencies:
+      - package: PrismMetal
+        product: PrismMetalCore
+    settings:
+      base:
+        PRODUCT_NAME: Prism Metal
+        PRODUCT_MODULE_NAME: PrismMetalApp
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.yassinsolim.prismmetal
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Prism Metal
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MTL_LANGUAGE_REVISION: Metal30
+        MTL_FAST_MATH: NO
+        MTL_TREAT_WARNINGS_AS_ERRORS: YES
+  PrismMetalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests/PrismMetalUITests
+    dependencies:
+      - target: PrismMetalApp_iOS
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PrismMetalApp_macOS:
+    build:
+      targets:
+        PrismMetalApp_macOS: all
+  PrismMetalApp_iOS:
+    build:
+      targets:
+        PrismMetalApp_iOS: all
+    test:
+      config: Release
+      targets:
+        - PrismMetalUITests
